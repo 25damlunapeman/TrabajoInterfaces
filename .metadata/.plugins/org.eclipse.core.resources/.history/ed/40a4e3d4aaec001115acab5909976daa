@@ -1,0 +1,108 @@
+package app;
+
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+
+import javax.swing.JCheckBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+
+public class Ventana1 extends JFrame{
+    private JTextField txtNombre;
+    private JTextField txtApellidos;
+    private JTextField txtTelefono;
+    private JTextField txtEdad;
+    private JCheckBox chkCuota;
+ 
+    public Ventana1() {
+        setTitle("Formulario de datos");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+ 
+        JPanel panel = new JPanel(new GridBagLayout());
+        setContentPane(panel);
+        GridBagConstraints c = new GridBagConstraints();
+        c.insets = new Insets(5, 5, 5, 5);
+        c.anchor = GridBagConstraints.WEST;
+ 
+        // Fila 0: etiqueta.
+        c.gridx = 0;
+        c.gridy = 0;
+        c.weightx = 0.0;
+        c.fill = GridBagConstraints.NONE;
+        panel.add(new JLabel("Nombre:"), c);
+ 
+        // Fila 0: campo.
+        txtNombre = new JTextField(20);
+        c.gridx = 1;
+        c.weightx = 1.0;
+        c.fill = GridBagConstraints.HORIZONTAL;
+        panel.add(txtNombre, c);
+ 
+        // Fila 1: etiqueta.
+        c.gridx = 0;
+        c.gridy = 1;
+        c.weightx = 0.0;
+        c.fill = GridBagConstraints.NONE;
+        panel.add(new JLabel("Apellidos:"), c);
+ 
+        // Fila 1: campo.
+        txtCorreo = new JTextField(20);
+        c.gridx = 1;
+        c.weightx = 1.0;
+        c.fill = GridBagConstraints.HORIZONTAL;
+        panel.add(txtCorreo, c);
+ 
+        // Fila 2: etiqueta.
+        c.gridx = 0;
+        c.gridy = 2;
+        c.weightx = 0.0;
+        c.fill = GridBagConstraints.NONE;
+        panel.add(new JLabel("Avisos:"), c);
+ 
+        // Fila 2: casilla.
+        chkAvisos = new JCheckBox("Recibir novedades");
+        c.gridx = 1;
+        panel.add(chkAvisos, c);
+ 
+        // Fila 3: botón de dos columnas.
+        JButton btnGuardar = new JButton("Guardar");
+        c.gridx = 0;
+        c.gridy = 3;
+        c.gridwidth = 2;
+        c.fill = GridBagConstraints.HORIZONTAL;
+        panel.add(btnGuardar, c);
+ 
+        btnGuardar.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String avisos;
+                if (chkAvisos.isSelected()) {
+                    avisos = "Sí";
+                } else {
+                    avisos = "No";
+                }
+                String mensaje = "Nombre: " + txtNombre.getText()
+                        + "\nCorreo: " + txtCorreo.getText()
+                        + "\nRecibir novedades: " + avisos;
+                JOptionPane.showMessageDialog(
+                        FormularioInscripcion.this, mensaje);
+            }
+        });
+ 
+        pack();
+        setLocationRelativeTo(null);
+    }
+ 
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(new Runnable() {
+            @Override
+            public void run() {
+                new FormularioInscripcion().setVisible(true);
+            }
+        });
+    }
+}
+
