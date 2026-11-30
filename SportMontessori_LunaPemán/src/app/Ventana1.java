@@ -12,8 +12,8 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JTable;
 import javax.swing.JTextField;
-import javax.swing.SwingUtilities;
 
 public class Ventana1 extends JFrame{
     private JTextField txtNombre;
@@ -23,6 +23,7 @@ public class Ventana1 extends JFrame{
     private JCheckBox chkBasica;
     private JCheckBox chkCompleta;
     private JCheckBox chkEstudiante;
+    private JTable tablaSocios;
  
     public Ventana1() {
         setTitle("Formulario de datos");
@@ -110,11 +111,11 @@ public class Ventana1 extends JFrame{
         c.gridx = 3;
         panel.add(chkEstudiante, c);
         
-        // Fila 5: botón de dos columnas.
+        // Fila 5: botón.
         JButton btnGuardar = new JButton("Guardar");
         c.gridx = 0;
         c.gridy = 5;
-        c.gridwidth = 2;
+        c.gridwidth = 1;
         c.fill = GridBagConstraints.HORIZONTAL;
         panel.add(btnGuardar, c);
  
@@ -131,6 +132,7 @@ public class Ventana1 extends JFrame{
                 else if (chkEstudiante.isSelected()){
                 	cuota = "Estudiante";
                 }
+                
                 String mensaje = "Nombre: " + txtNombre.getText()
                         + "\nApellidos: " + txtApellidos.getText()
                         + "\nTeléfono: " + txtTelefono.getText()
@@ -140,6 +142,22 @@ public class Ventana1 extends JFrame{
                         Ventana1.this, mensaje);
             }
         });
+        
+        JButton btnAlta= new JButton("Alta");
+        c.gridx=1;
+        c.gridy=5;
+        c.gridwidth=1;
+        c.fill=GridBagConstraints.HORIZONTAL;
+        panel .add(btnAlta,c);
+        
+        btnAlta.addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+		});
  
         pack();
         setLocationRelativeTo(null);
