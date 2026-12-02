@@ -153,7 +153,11 @@ public class Ventana1 extends JFrame{
                 String edad=txtEdad.getText().trim();
                 String cuotas=(String) cmbCuota.getSelectedItem();
                 
+                if(existe(nombre,apellidos,telefono)) {
+                	return;
+                }
                 modelo.addRow(new Object[]{nombre,apellidos,telefono,edad,cuotas});
+            
             }
         });
         // Fila 5: botón modificar.
@@ -253,6 +257,28 @@ public class Ventana1 extends JFrame{
         setLocationRelativeTo(null);
         
         
+    }
+    private boolean existe(String nombre, String apellidos,String telefono) {
+    	 for (int i = 0; i < modelo.getRowCount(); i++) {
+
+              String nombreTabla = modelo.getValueAt(i, 0).toString();
+              String apellidosTabla = modelo.getValueAt(i, 1).toString();
+              String telefonoTabla = modelo.getValueAt(i, 2).toString();
+
+              if (telefono.equals(telefonoTabla)) {
+                  mostrarAviso("Ya existe un socio con ese teléfono");
+                  return true;
+              }
+
+              if (nombre.equalsIgnoreCase(nombreTabla)
+                      && apellidos.equalsIgnoreCase(apellidosTabla)) {
+
+                  mostrarAviso("Ya existe un socio con ese nombre y apellidos");
+                  return true;
+              }
+          }
+
+          return false;
     }
     private boolean comprobarCampos() {
     	String nombre = txtNombre.getText().trim();
