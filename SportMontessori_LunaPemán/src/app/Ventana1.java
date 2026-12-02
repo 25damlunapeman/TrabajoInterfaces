@@ -1,5 +1,6 @@
 package app;
 
+import java.awt.BorderLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
@@ -8,29 +9,34 @@ import java.awt.event.ActionListener;
 
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.ListSelectionModel;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
+import javax.swing.table.DefaultTableModel;
 
 public class Ventana1 extends JFrame{
     private JTextField txtNombre;
     private JTextField txtApellidos;
     private JTextField txtTelefono;
     private JTextField txtEdad;
-    private JCheckBox chkBasica;
-    private JCheckBox chkCompleta;
-    private JCheckBox chkEstudiante;
-    private JTable tablaSocios;
+    private JComboBox<String> cmbCuota;
+    private JTable tabla;
+    private DefaultTableModel modelo;
  
     public Ventana1() {
         setTitle("Formulario de datos");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
- 
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);    
         JPanel panel = new JPanel(new GridBagLayout());
-        setContentPane(panel);
+        setLayout(new BorderLayout());
+        add(panel,BorderLayout.NORTH);
         GridBagConstraints c = new GridBagConstraints();
         c.insets = new Insets(5, 5, 5, 5);
         c.anchor = GridBagConstraints.WEST;
@@ -99,68 +105,201 @@ public class Ventana1 extends JFrame{
         panel.add(new JLabel("Tipo de cuota:"), c);
  
         // Fila 4: casilla.
-        chkBasica = new JCheckBox("Básica");
-        c.gridx = 1;
-        panel.add(chkBasica, c);
-        // Fila 4: casilla.
-        chkCompleta = new JCheckBox("Completa");
-        c.gridx = 2;
-        panel.add(chkCompleta, c);
-        // Fila 4: casilla.
-        chkEstudiante = new JCheckBox("Estudiante");
-        c.gridx = 3;
-        panel.add(chkEstudiante, c);
         
-        // Fila 5: botón.
-        JButton btnGuardar = new JButton("Guardar");
+        String[] cuotas = {"","Básica", "Completa", "Estudiante"};
+        cmbCuota = new JComboBox<String>(cuotas);
+        c.gridx = 1;
+        panel.add(cmbCuota,c);
+        
+        // Tabla
+        String[] columnas = {"Nombre", "Apellidos","Teléfono","Edad","Cuota"};
+        modelo = new DefaultTableModel(columnas, 0) {
+        	
+            @Override
+            public boolean isCellEditable(int fila, int columna) {
+
+                // Como siempre devuelve falso es para que no se pueda editar directamente
+            	// sobre la tabla  y que las modificaciones se realizan con el formulario.
+                return false;
+            }
+        };
+        JTable tabla = new JTable(modelo);
+        JScrollPane scroll = new JScrollPane(tabla);
+        add(scroll,BorderLayout.CENTER);
+        tabla.setRowHeight(25);
+        // Permitir seleccionar una sola fila.
+        tabla.setSelectionMode(
+                ListSelectionModel.SINGLE_SELECTION);
+        
+        
+        // Fila 5: botón alta.
+        JButton btnAlta = new JButton("Alta");
         c.gridx = 0;
         c.gridy = 5;
         c.gridwidth = 1;
         c.fill = GridBagConstraints.HORIZONTAL;
-        panel.add(btnGuardar, c);
+        panel.add(btnAlta, c);
  
-        btnGuardar.addActionListener(new ActionListener() {
+        btnAlta.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                String cuota = null;
-                if (chkBasica.isSelected()) {
-                    cuota = "Básica";
-                } 
-                else if (chkCompleta.isSelected()){
-                	cuota = "Completa";
+            	if (!comprobarCampos()) {
+                    return;
                 }
-                else if (chkEstudiante.isSelected()){
-                	cuota = "Estudiante";
-                }
+
+                String nombre=txtNombre.getText().trim();
+                String apellidos=txtApellidos.getText().trim();
+                String telefono=txtTelefono.getText().trim();
+                String edad=txtEdad.getText().trim();
+                String cuotas=(String) cmbCuota.getSelectedItem();
                 
-                String mensaje = "Nombre: " + txtNombre.getText()
-                        + "\nApellidos: " + txtApellidos.getText()
-                        + "\nTeléfono: " + txtTelefono.getText()
-                        + "\nEdad: " + txtEdad.getText()
-                        + "\nTipo de cuota: " + cuota;
-                JOptionPane.showMessageDialog(
-                        Ventana1.this, mensaje);
+                modelo.addRow(new Object[]{nombre,apellidos,telefono,edad,cuotas});
             }
         });
+        // Fila 5: botón modificar.
+        JButton btnModificar = new JButton("Modificar");
+        c.gridx = 1;
+        c.gridy = 5;
+        c.gridwidth = 1;
+        c.fill = GridBagConstraints.HORIZONTAL;
+        panel.add(btnModificar, c);
         
-        JButton btnAlta= new JButton("Alta");
-        c.gridx=1;
-        c.gridy=5;
-        c.gridwidth=1;
-        c.fill=GridBagConstraints.HORIZONTAL;
-        panel .add(btnAlta,c);
-        
-        btnAlta.addActionListener(new ActionListener() {
-			
+        // Detectar cambios en la selección de filas.
+        tabla.getSelectionModel().addListSelectionListener(
+                new ListSelectionListener() {
+
 			@Override
-			public void actionPerformed(ActionEvent e) {
-				// TODO Auto-generated method stub
-				
+			public void valueChanged(ListSelectionEvent arg0) {
+				int fila= tabla.getSelectedRow();
+				if(fila ==-1) {
+					return;
+				}
+            	txtNombre.setText(modelo.getValueAt(fila, 0).toString());
+            	txtApellidos.setText(modelo.getValueAt(fila, 1).toString());
+            	txtTelefono.setText(modelo.getValueAt(fila, 2).toString());
+            	txtEdad.setText(modelo.getValueAt(fila, 3).toString());
+                cmbCuota.setSelectedItem(modelo.getValueAt(fila, 4));
 			}
-		});
+        });
+ 
+        btnModificar.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+            	int fila= tabla.getSelectedRow();
+            	
+            	if(fila ==-1) {
+            		mostrarAviso("Selecciona un socio");
+            		return;
+            	}
+            	
+                String nombre=txtNombre.getText().trim();
+                String apellidos=txtApellidos.getText().trim();
+                String telefono=txtApellidos.getText().trim();
+                String edad=txtEdad.getText().trim();
+                String cuotas=(String) cmbCuota.getSelectedItem();
+                
+                modelo.setValueAt(nombre, fila, 0);
+                modelo.setValueAt(apellidos, fila, 1);
+                modelo.setValueAt(telefono, fila, 2);
+                modelo.setValueAt(edad, fila, 3);
+                modelo.setValueAt(cuotas, fila, 4);
+            }
+        });
+     // Fila 5: botón eliminar.
+        JButton btnEliminar = new JButton("Eliminar");
+        c.gridx = 2;
+        c.gridy = 5;
+        c.gridwidth = 1;
+        c.fill = GridBagConstraints.HORIZONTAL;
+        panel.add(btnEliminar, c);
+ 
+        btnEliminar.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+            	int fila = tabla.getSelectedRow();
+
+                if (fila == -1) {
+                    mostrarAviso("Selecciona el socio que quieres eliminar.");
+                    return;
+                }
+
+                String nombre = modelo.getValueAt(fila, 0).toString();
+
+                int respuesta = JOptionPane.showConfirmDialog(
+                        Ventana1.this,
+                        "¿Quieres eliminar a " + nombre + "?",
+                        "Confirmar eliminación",
+                        JOptionPane.YES_NO_OPTION);
+
+                if (respuesta == JOptionPane.YES_OPTION) {
+
+                    modelo.removeRow(fila);
+
+                    tabla.clearSelection();
+
+                    txtNombre.setText("");
+                    txtApellidos.setText("");
+                    txtTelefono.setText("");
+                    txtEdad.setText("");
+                    cmbCuota.setSelectedIndex(0);
+                    // para que txtNombre reciba el foco del teclado
+                    txtNombre.requestFocusInWindow();
+                   
+                }
+            }
+        });
  
         pack();
         setLocationRelativeTo(null);
+        
+        
+    }
+    private boolean comprobarCampos() {
+    	String nombre = txtNombre.getText().trim();
+    	String apellidos=txtApellidos.getText().trim();
+        String telefono=txtTelefono.getText().trim();
+        String edad=txtEdad.getText().trim();
+        String cuotas=(String) cmbCuota.getSelectedItem();
+         
+        if (nombre.isEmpty()) {
+            mostrarAviso("Escribe el nombre del socio.");
+            txtNombre.requestFocusInWindow();
+            return false;
+        }
+        
+        if (apellidos.isEmpty()) {
+            mostrarAviso("Escribe el apellido del socio.");
+            txtApellidos.requestFocusInWindow();
+            return false;
+        }
+        
+        if (telefono.isEmpty()) {
+            mostrarAviso("Escribe el telefono del socio.");
+            txtTelefono.requestFocusInWindow();
+            return false;
+        }
+        
+        if (edad.isEmpty()) {
+            mostrarAviso("Escribe la edad del socio.");
+            txtEdad.requestFocusInWindow();
+            return false;
+        }
+        if (cuotas.isEmpty()) {
+            mostrarAviso("Escribe el tipo de cuota del socio.");
+            txtEdad.requestFocusInWindow();
+            return false;
+        }
+
+        return true;
+    	
+    }
+    private void mostrarAviso(String mensaje) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                mensaje,
+                "Revisa los datos",
+                JOptionPane.WARNING_MESSAGE);
     }
  
     public static void main(String[] args) {
