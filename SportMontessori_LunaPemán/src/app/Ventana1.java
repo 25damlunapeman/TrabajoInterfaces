@@ -22,21 +22,20 @@ import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
 
-public class Ventana1 extends JFrame{
+public class Ventana1 extends JPanel{
     private JTextField txtNombre;
     private JTextField txtApellidos;
     private JTextField txtTelefono;
     private JTextField txtEdad;
     private JComboBox<String> cmbCuota;
-    private JTable tabla;
-    private DefaultTableModel modelo;
+    public JTable tablaVentana1;
+    public DefaultTableModel modeloVentana1;
  
-    public Ventana1() {
-        setTitle("Formulario de datos");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);    
+    public Ventana1() {  
         JPanel panel = new JPanel(new GridBagLayout());
         setLayout(new BorderLayout());
         add(panel,BorderLayout.NORTH);
+        
         GridBagConstraints c = new GridBagConstraints();
         c.insets = new Insets(5, 5, 5, 5);
         c.anchor = GridBagConstraints.WEST;
@@ -105,7 +104,6 @@ public class Ventana1 extends JFrame{
         panel.add(new JLabel("Tipo de cuota:"), c);
  
         // Fila 4: casilla.
-        
         String[] cuotas = {"","Básica", "Completa", "Estudiante"};
         cmbCuota = new JComboBox<String>(cuotas);
         c.gridx = 1;
@@ -113,7 +111,7 @@ public class Ventana1 extends JFrame{
         
         // Tabla
         String[] columnas = {"Nombre", "Apellidos","Teléfono","Edad","Cuota"};
-        modelo = new DefaultTableModel(columnas, 0) {
+        modeloVentana1 = new DefaultTableModel(columnas, 0) {
         	
             @Override
             public boolean isCellEditable(int fila, int columna) {
@@ -123,7 +121,7 @@ public class Ventana1 extends JFrame{
                 return false;
             }
         };
-        JTable tabla = new JTable(modelo);
+        JTable tabla = new JTable(modeloVentana1);
         JScrollPane scroll = new JScrollPane(tabla);
         add(scroll,BorderLayout.CENTER);
         tabla.setRowHeight(25);
@@ -156,7 +154,7 @@ public class Ventana1 extends JFrame{
                 if(existe(nombre,apellidos,telefono)) {
                 	return;
                 }
-                modelo.addRow(new Object[]{nombre,apellidos,telefono,edad,cuotas});
+                modeloVentana1.addRow(new Object[]{nombre,apellidos,telefono,edad,cuotas});
             
             }
         });
@@ -178,11 +176,11 @@ public class Ventana1 extends JFrame{
 				if(fila ==-1) {
 					return;
 				}
-            	txtNombre.setText(modelo.getValueAt(fila, 0).toString());
-            	txtApellidos.setText(modelo.getValueAt(fila, 1).toString());
-            	txtTelefono.setText(modelo.getValueAt(fila, 2).toString());
-            	txtEdad.setText(modelo.getValueAt(fila, 3).toString());
-                cmbCuota.setSelectedItem(modelo.getValueAt(fila, 4));
+            	txtNombre.setText(modeloVentana1.getValueAt(fila, 0).toString());
+            	txtApellidos.setText(modeloVentana1.getValueAt(fila, 1).toString());
+            	txtTelefono.setText(modeloVentana1.getValueAt(fila, 2).toString());
+            	txtEdad.setText(modeloVentana1.getValueAt(fila, 3).toString());
+                cmbCuota.setSelectedItem(modeloVentana1.getValueAt(fila, 4));
 			}
         });
  
@@ -202,11 +200,11 @@ public class Ventana1 extends JFrame{
                 String edad=txtEdad.getText().trim();
                 String cuotas=(String) cmbCuota.getSelectedItem();
                 
-                modelo.setValueAt(nombre, fila, 0);
-                modelo.setValueAt(apellidos, fila, 1);
-                modelo.setValueAt(telefono, fila, 2);
-                modelo.setValueAt(edad, fila, 3);
-                modelo.setValueAt(cuotas, fila, 4);
+                modeloVentana1.setValueAt(nombre, fila, 0);
+                modeloVentana1.setValueAt(apellidos, fila, 1);
+                modeloVentana1.setValueAt(telefono, fila, 2);
+                modeloVentana1.setValueAt(edad, fila, 3);
+                modeloVentana1.setValueAt(cuotas, fila, 4);
             }
         });
      // Fila 5: botón eliminar.
@@ -227,7 +225,7 @@ public class Ventana1 extends JFrame{
                     return;
                 }
 
-                String nombre = modelo.getValueAt(fila, 0).toString();
+                String nombre = modeloVentana1.getValueAt(fila, 0).toString();
 
                 int respuesta = JOptionPane.showConfirmDialog(
                         Ventana1.this,
@@ -237,7 +235,7 @@ public class Ventana1 extends JFrame{
 
                 if (respuesta == JOptionPane.YES_OPTION) {
 
-                    modelo.removeRow(fila);
+                    modeloVentana1.removeRow(fila);
 
                     tabla.clearSelection();
 
@@ -252,18 +250,16 @@ public class Ventana1 extends JFrame{
                 }
             }
         });
- 
-        pack();
-        setLocationRelativeTo(null);
+
         
         
     }
     private boolean existe(String nombre, String apellidos,String telefono) {
-    	 for (int i = 0; i < modelo.getRowCount(); i++) {
+    	 for (int i = 0; i < modeloVentana1.getRowCount(); i++) {
 
-              String nombreTabla = modelo.getValueAt(i, 0).toString();
-              String apellidosTabla = modelo.getValueAt(i, 1).toString();
-              String telefonoTabla = modelo.getValueAt(i, 2).toString();
+              String nombreTabla = modeloVentana1.getValueAt(i, 0).toString();
+              String apellidosTabla = modeloVentana1.getValueAt(i, 1).toString();
+              String telefonoTabla = modeloVentana1.getValueAt(i, 2).toString();
 
               if (telefono.equals(telefonoTabla)) {
                   mostrarAviso("Ya existe un socio con ese teléfono");
@@ -327,9 +323,6 @@ public class Ventana1 extends JFrame{
                 "Revisa los datos",
                 JOptionPane.WARNING_MESSAGE);
     }
- 
-    public static void main(String[] args) {
-        new Ventana1().setVisible(true);
-    }
+
 }
 
