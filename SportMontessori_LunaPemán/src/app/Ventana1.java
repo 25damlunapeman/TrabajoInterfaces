@@ -27,11 +27,18 @@ public class Ventana1 extends JPanel{
     private JTextField txtApellidos;
     private JTextField txtTelefono;
     private JTextField txtEdad;
+   
     private JComboBox<String> cmbCuota;
+    
     public JTable tablaVentana1;
+    
     public DefaultTableModel modeloVentana1;
  
-    public Ventana1() {  
+    private Ventana2 panelActividades;
+   
+    public Ventana1(Ventana2 panelActividades) {  
+    	this.panelActividades = panelActividades;
+        
         JPanel panel = new JPanel(new GridBagLayout());
         setLayout(new BorderLayout());
         add(panel,BorderLayout.NORTH);
@@ -155,7 +162,7 @@ public class Ventana1 extends JPanel{
                 	return;
                 }
                 modeloVentana1.addRow(new Object[]{nombre,apellidos,telefono,edad,cuotas});
-            
+                panelActividades.añadirSocio(nombre, apellidos);
             }
         });
         // Fila 5: botón modificar.

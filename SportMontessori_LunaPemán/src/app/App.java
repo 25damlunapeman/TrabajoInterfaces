@@ -14,18 +14,20 @@ public class App {
 	ventanaPrincipal.setSize(900,600);
 	ventanaPrincipal.setLayout(new BorderLayout());
 	ventanaPrincipal.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-	Ventana1 ventana1 = new Ventana1();
-	
-	JPanel panelActividades= new JPanel();
-	JPanel panelGraficas= new JPanel();
-	JPanel panelOcupacion= new JPanel();
 	
 	JMenuBar barraMenu= new JMenuBar();
 	JTabbedPane panel= new JTabbedPane();
 	
-	Ventana1 panelSocios = new Ventana1();
+	Ventana2 panelActividades=new Ventana2();
+	Ventana1 panelSocios = new Ventana1(panelActividades);
+	
+	Ventana3 panelGraficos=new Ventana3();
+	Ventana4 panelOcupacion=new Ventana4();
 
 	panel.addTab("Gestion de socios", panelSocios);
+	panel.addTab("Actividades y reservas", panelActividades);
+	panel.addTab("Graficos", panelGraficos);
+	panel.addTab("Ocupacion", panelOcupacion);
 	
 	ventanaPrincipal.add(panel);
 	ventanaPrincipal.setVisible(true);
