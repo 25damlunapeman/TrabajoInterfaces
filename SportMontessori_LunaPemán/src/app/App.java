@@ -18,10 +18,11 @@ public class App {
 	JMenuBar barraMenu= new JMenuBar();
 	JTabbedPane panel= new JTabbedPane();
 	
-	Ventana2 panelActividades=new Ventana2();
+	Ventana3 panelGraficos=new Ventana3();
+	Ventana2 panelActividades=new Ventana2(panelGraficos);
 	Ventana1 panelSocios = new Ventana1(panelActividades);
 	
-	Ventana3 panelGraficos=new Ventana3();
+	
 	Ventana4 panelOcupacion=new Ventana4();
 
 	panel.addTab("Gestion de socios", panelSocios);

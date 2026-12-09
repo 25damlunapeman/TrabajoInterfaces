@@ -34,7 +34,7 @@ public class Ventana1 extends JPanel{
     
     public DefaultTableModel modeloVentana1;
  
-    private Ventana2 panelActividades;
+    private static Ventana2 panelActividades;
    
     public Ventana1(Ventana2 panelActividades) {  
     	this.panelActividades = panelActividades;
@@ -200,18 +200,20 @@ public class Ventana1 extends JPanel{
             		mostrarAviso("Selecciona un socio");
             		return;
             	}
-            	
-                String nombre=txtNombre.getText();
-                String apellidos=txtApellidos.getText().toString();
+            	           	
+                String nombreActualizado=txtNombre.getText();
+                String apellidosActualizados=txtApellidos.getText().toString();
                 String telefono=txtApellidos.getText().toString();
                 String edad=txtEdad.getText().toString();
                 String cuotas=cmbCuota.getSelectedItem().toString();
                 
-                modeloVentana1.setValueAt(nombre, fila, 0);
-                modeloVentana1.setValueAt(apellidos, fila, 1);
+                modeloVentana1.setValueAt(nombreActualizado, fila, 0);
+                modeloVentana1.setValueAt(apellidosActualizados, fila, 1);
                 modeloVentana1.setValueAt(telefono, fila, 2);
                 modeloVentana1.setValueAt(edad, fila, 3);
                 modeloVentana1.setValueAt(cuotas, fila, 4);
+                
+                panelActividades.modificarSocio(nombreActualizado, apellidosActualizados);
             }
         });
      // Fila 5: botón eliminar.
@@ -233,6 +235,7 @@ public class Ventana1 extends JPanel{
                 }
 
                 String nombre = modeloVentana1.getValueAt(fila, 0).toString();
+                String apellidos = modeloVentana1.getValueAt(fila, 1).toString();
 
                 int respuesta = JOptionPane.showConfirmDialog(
                         Ventana1.this,
@@ -253,8 +256,9 @@ public class Ventana1 extends JPanel{
                     cmbCuota.setSelectedIndex(0);
                     // para que txtNombre reciba el foco del teclado
                     txtNombre.requestFocusInWindow();
-                   
                 }
+                
+                panelActividades.eliminarSocio(nombre, apellidos);
             }
         });
 
@@ -330,6 +334,11 @@ public class Ventana1 extends JPanel{
                 "Revisa los datos",
                 JOptionPane.WARNING_MESSAGE);
     }
+    
+    public static void main(String[] args) {
+		Ventana1 ventana = new Ventana1(panelActividades); 
+		ventana.setVisible(true);
+	}
 
 }
 

@@ -35,9 +35,17 @@ public class Ventana2 extends JPanel{
     private int plazasSpinning = 15;
     private int plazasPilates = 25;
     private int plazasCrossFit = 10;
-	
-	public Ventana2() {
-
+    
+    int reservasYoga=0;
+    int reservasSpinning=0;
+    int reservasPilates=0;
+    int reservasCrossFit=0;
+    
+    private static Ventana3 panelGraficos;
+    
+	public Ventana2(Ventana3 panelGraficos) {
+		this.panelGraficos = panelGraficos;
+		
         JPanel panel = new JPanel(new GridBagLayout());
         this.setLayout(new BorderLayout());
         add(panel,BorderLayout.NORTH);
@@ -145,6 +153,7 @@ public class Ventana2 extends JPanel{
                 		return;
                 	}
                 	plazasYoga -= plazasReservadas;
+                	reservasYoga++;
                 }
                 else if(actividad.equalsIgnoreCase("Spinning")) {
                 	if(plazasReservadas > plazasSpinning) {
@@ -153,6 +162,7 @@ public class Ventana2 extends JPanel{
                 		return;
                 	}
                 	plazasSpinning -= plazasReservadas;
+                	reservasSpinning++;
                 }
                 else if(actividad.equalsIgnoreCase("Pilates")) {
                 	if(plazasReservadas > plazasPilates) {
@@ -161,6 +171,7 @@ public class Ventana2 extends JPanel{
                 		return;
                 	}
                 	plazasPilates -= plazasReservadas;
+                	reservasPilates++;
                 }
                 else if(actividad.equalsIgnoreCase("CrossFit")) {
                 	if(plazasReservadas > plazasCrossFit) {
@@ -169,10 +180,10 @@ public class Ventana2 extends JPanel{
                 		return;
                 	}
                 	plazasCrossFit -= plazasReservadas;
+                	reservasCrossFit++;
                 }
-                
-                
-                
+                panelGraficos.actualizarGraficos(reservasYoga, reservasSpinning, reservasPilates, reservasCrossFit);
+
                 JOptionPane.showMessageDialog(
                         Ventana2.this,
                         "Reserva realizada"
@@ -187,11 +198,23 @@ public class Ventana2 extends JPanel{
         
 	}
 	public void añadirSocio(String nombre, String apellidos) {
-        cmbSocio.addItem(nombre + " " + apellidos);
+		String socio= nombre + " "+ apellidos;
+        cmbSocio.addItem(socio);
     }
-	  public static void main(String[] args) {
-		  Ventana2 ventana = new Ventana2(); 
-		  ventana.setVisible(true);
-	    }
+	public void eliminarSocio(String nombre, String apellidos) {
+		String socio= nombre + " "+ apellidos;
+        cmbSocio.removeItem(socio);
+    }
+	public void modificarSocio(String nombreActualizado, String apellidosActualizados) {
+		String socioActual= nombreActualizado + " "+ apellidosActualizados;
+		for (int i = 0; i < cmbSocio.getItemCount(); i++) {
+			cmbSocio.removeItemAt(i);
+			cmbSocio.insertItemAt(socioActual, i);
+		}
+    }
+	public static void main(String[] args) {
+		Ventana2 ventana = new Ventana2(panelGraficos); 
+		ventana.setVisible(true);
+	}
 
 }
