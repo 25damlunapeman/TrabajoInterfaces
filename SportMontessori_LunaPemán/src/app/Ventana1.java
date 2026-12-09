@@ -128,12 +128,12 @@ public class Ventana1 extends JPanel{
                 return false;
             }
         };
-        JTable tabla = new JTable(modeloVentana1);
-        JScrollPane scroll = new JScrollPane(tabla);
+        JTable tablaVentana1 = new JTable(modeloVentana1);
+        JScrollPane scroll = new JScrollPane(tablaVentana1);
         add(scroll,BorderLayout.CENTER);
-        tabla.setRowHeight(25);
+        tablaVentana1.setRowHeight(25);
         // Permitir seleccionar una sola fila.
-        tabla.setSelectionMode(
+        tablaVentana1.setSelectionMode(
                 ListSelectionModel.SINGLE_SELECTION);
         
         
@@ -152,11 +152,11 @@ public class Ventana1 extends JPanel{
                     return;
                 }
 
-                String nombre=txtNombre.getText().trim();
-                String apellidos=txtApellidos.getText().trim();
-                String telefono=txtTelefono.getText().trim();
-                String edad=txtEdad.getText().trim();
-                String cuotas=(String) cmbCuota.getSelectedItem();
+                String nombre=txtNombre.getText().toString();
+                String apellidos=txtApellidos.getText().toString();
+                String telefono=txtTelefono.getText().toString();
+                String edad=txtEdad.getText().toString();
+                String cuotas=cmbCuota.getSelectedItem().toString();
                 
                 if(existe(nombre,apellidos,telefono)) {
                 	return;
@@ -174,12 +174,12 @@ public class Ventana1 extends JPanel{
         panel.add(btnModificar, c);
         
         // Detectar cambios en la selección de filas.
-        tabla.getSelectionModel().addListSelectionListener(
+        tablaVentana1.getSelectionModel().addListSelectionListener(
                 new ListSelectionListener() {
 
 			@Override
 			public void valueChanged(ListSelectionEvent arg0) {
-				int fila= tabla.getSelectedRow();
+				int fila= tablaVentana1.getSelectedRow();
 				if(fila ==-1) {
 					return;
 				}
@@ -194,18 +194,18 @@ public class Ventana1 extends JPanel{
         btnModificar.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-            	int fila= tabla.getSelectedRow();
+            	int fila= tablaVentana1.getSelectedRow();
             	
             	if(fila ==-1) {
             		mostrarAviso("Selecciona un socio");
             		return;
             	}
             	
-                String nombre=txtNombre.getText().trim();
-                String apellidos=txtApellidos.getText().trim();
-                String telefono=txtApellidos.getText().trim();
-                String edad=txtEdad.getText().trim();
-                String cuotas=(String) cmbCuota.getSelectedItem();
+                String nombre=txtNombre.getText();
+                String apellidos=txtApellidos.getText().toString();
+                String telefono=txtApellidos.getText().toString();
+                String edad=txtEdad.getText().toString();
+                String cuotas=cmbCuota.getSelectedItem().toString();
                 
                 modeloVentana1.setValueAt(nombre, fila, 0);
                 modeloVentana1.setValueAt(apellidos, fila, 1);
@@ -225,7 +225,7 @@ public class Ventana1 extends JPanel{
         btnEliminar.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-            	int fila = tabla.getSelectedRow();
+            	int fila = tablaVentana1.getSelectedRow();
 
                 if (fila == -1) {
                     mostrarAviso("Selecciona el socio que quieres eliminar.");
@@ -244,7 +244,7 @@ public class Ventana1 extends JPanel{
 
                     modeloVentana1.removeRow(fila);
 
-                    tabla.clearSelection();
+                    tablaVentana1.clearSelection();
 
                     txtNombre.setText("");
                     txtApellidos.setText("");
@@ -284,11 +284,11 @@ public class Ventana1 extends JPanel{
           return false;
     }
     private boolean comprobarCampos() {
-    	String nombre = txtNombre.getText().trim();
-    	String apellidos=txtApellidos.getText().trim();
-        String telefono=txtTelefono.getText().trim();
-        String edad=txtEdad.getText().trim();
-        String cuotas=(String) cmbCuota.getSelectedItem();
+    	String nombre = txtNombre.getText().toString();
+    	String apellidos=txtApellidos.getText().toString();
+        String telefono=txtTelefono.getText().toString();
+        String edad=txtEdad.getText().toString();
+        String cuotas=cmbCuota.getSelectedItem().toString();
          
         if (nombre.isEmpty()) {
             mostrarAviso("Escribe el nombre del socio.");

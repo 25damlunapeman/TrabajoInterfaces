@@ -4,21 +4,37 @@ import java.awt.BorderLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
+import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.ListSelectionModel;
+import javax.swing.table.DefaultTableModel;
 
 
 public class Ventana2 extends JPanel{
 	private JComboBox<String> cmbSocio;
 	private JComboBox<String> cmbActividad;
 	private JComboBox<String> cmbdia;
+	
 	private JTextField txtPlazas;
+	
+	public JTable tablaVentana2;
+    
+    public DefaultTableModel modeloVentana2;
+    
+    private int plazasYoga = 20;
+    private int plazasSpinning = 15;
+    private int plazasPilates = 25;
+    private int plazasCrossFit = 10;
 	
 	public Ventana2() {
 
@@ -42,7 +58,7 @@ public class Ventana2 extends JPanel{
         JTable tabla = new JTable(filas, columnas);
         tabla.setRowHeight(25);
         JScrollPane scrollTabla = new JScrollPane(tabla);
-        add(scrollTabla, BorderLayout.CENTER);
+        add(scrollTabla, BorderLayout.NORTH);
 		
         JPanel panelFormulario= new JPanel();
         
@@ -102,6 +118,71 @@ public class Ventana2 extends JPanel{
         c.weightx = 1.0;
         c.fill = GridBagConstraints.HORIZONTAL;
         panel.add(txtPlazas, c);
+        
+        
+        // Fila 4: botón reservar.
+        JButton btnReservar = new JButton("Reservar");
+        c.gridx = 0;
+        c.gridy = 4;
+        c.gridwidth = 1;
+        c.fill = GridBagConstraints.HORIZONTAL;
+        panel.add(btnReservar, c);
+ 
+        btnReservar.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String socio=cmbSocio.getSelectedItem().toString();
+                String actividad=cmbActividad.getSelectedItem().toString();
+                String dia=cmbdia.getSelectedItem().toString();
+                String plazas=txtPlazas.getText().toString();
+                
+                int plazasReservadas= Integer.parseInt(plazas);
+                
+                if(actividad.equalsIgnoreCase("Yoga")) {
+                	if(plazasReservadas > plazasYoga) {
+                		JOptionPane.showMessageDialog(Ventana2.this, 
+                				"No es posible realizar la reserva ya que no hay plazas disponibles");
+                		return;
+                	}
+                	plazasYoga -= plazasReservadas;
+                }
+                else if(actividad.equalsIgnoreCase("Spinning")) {
+                	if(plazasReservadas > plazasSpinning) {
+                		JOptionPane.showMessageDialog(Ventana2.this, 
+                				"No es posible realizar la reserva ya que no hay plazas disponibles");
+                		return;
+                	}
+                	plazasSpinning -= plazasReservadas;
+                }
+                else if(actividad.equalsIgnoreCase("Pilates")) {
+                	if(plazasReservadas > plazasPilates) {
+                		JOptionPane.showMessageDialog(Ventana2.this, 
+                				"No es posible realizar la reserva ya que no hay plazas disponibles");
+                		return;
+                	}
+                	plazasPilates -= plazasReservadas;
+                }
+                else if(actividad.equalsIgnoreCase("CrossFit")) {
+                	if(plazasReservadas > plazasCrossFit) {
+                		JOptionPane.showMessageDialog(Ventana2.this, 
+                				"No es posible realizar la reserva ya que no hay plazas disponibles");
+                		return;
+                	}
+                	plazasCrossFit -= plazasReservadas;
+                }
+                
+                
+                
+                JOptionPane.showMessageDialog(
+                        Ventana2.this,
+                        "Reserva realizada"
+                        +"\nSocio: " + socio
+                        +"\nActividad: " + actividad
+                        +"\nDía: " + dia
+                        +"\nPlazas: "+ plazas);
+            
+            }
+        });
  
         
 	}
