@@ -24,7 +24,6 @@ public class Ventana2 extends JPanel{
 	private JComboBox<String> cmbSocio;
 	private JComboBox<String> cmbActividad;
 	private JComboBox<String> cmbdia;
-	
 	private JTextField txtPlazas;
 	
 	public JTable tablaVentana2;
@@ -127,6 +126,27 @@ public class Ventana2 extends JPanel{
         c.fill = GridBagConstraints.HORIZONTAL;
         panel.add(txtPlazas, c);
         
+        // Tabla
+        String[] col = {"Socio", "Actividades","Día","Plazas"};
+        modeloVentana2 = new DefaultTableModel(col, 0) {
+        	
+            @Override
+            public boolean isCellEditable(int fila, int columna) {
+
+                // Como siempre devuelve falso es para que no se pueda editar directamente
+            	// sobre la tabla  y que las modificaciones se realizan con el formulario.
+                return false;
+            }
+        };
+        JTable tablaVentana2 = new JTable(modeloVentana2);
+        JScrollPane scroll = new JScrollPane(tablaVentana2);
+        add(scroll,BorderLayout.EAST);
+        tablaVentana2.setRowHeight(25);
+        // Permitir seleccionar una sola fila.
+        tablaVentana2.setSelectionMode(
+                ListSelectionModel.SINGLE_SELECTION);
+        
+ 
         
         // Fila 4: botón reservar.
         JButton btnReservar = new JButton("Reservar");
@@ -191,10 +211,68 @@ public class Ventana2 extends JPanel{
                         +"\nActividad: " + actividad
                         +"\nDía: " + dia
                         +"\nPlazas: "+ plazas);
+                
+                modeloVentana2.addRow(new Object[]{socio, actividad, dia, plazas});
+                
             
             }
         });
+        
+        // Fila 4: botón eliminar.
+        JButton btnEliminar = new JButton("Eliminar");
+        c.gridx = 1;
+        c.gridy = 4;
+        c.gridwidth = 1;
+        c.fill = GridBagConstraints.HORIZONTAL;
+        panel.add(btnEliminar, c);
  
+        btnEliminar.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+            	int fila = tablaVentana2.getSelectedRow();
+            	
+            	 String socio = modeloVentana2.getValueAt(fila, 0).toString();;
+                 String actividad = modeloVentana2.getValueAt(fila, 1).toString();
+                 String plazas = modeloVentana2.getValueAt(fila, 3).toString();
+
+                 int respuesta = JOptionPane.showConfirmDialog(
+                         Ventana2.this,
+                         "¿Quieres eliminar la reserva de " + socio + "?",
+                         "Confirmar eliminación",
+                         JOptionPane.YES_NO_OPTION);
+
+                 
+                 
+                 int plazasReservadas= Integer.parseInt(plazas);
+                 
+                 if(actividad.equalsIgnoreCase("Yoga")) {
+                 	plazasYoga += plazasReservadas;
+                 	reservasYoga--;
+                 }
+                 else if(actividad.equalsIgnoreCase("Spinning")) {
+                 	plazasSpinning += plazasReservadas;
+                 	reservasSpinning--;
+                 }
+                 else if(actividad.equalsIgnoreCase("Pilates")) {
+                 	plazasPilates += plazasReservadas;
+                 	reservasPilates--;
+                 }
+                 else if(actividad.equalsIgnoreCase("CrossFit")) {
+                    plazasCrossFit += plazasReservadas;
+                 	reservasCrossFit--;
+                 }
+                 panelGraficos.actualizarGraficos(reservasYoga, reservasSpinning, reservasPilates, reservasCrossFit);
+                
+                 if (respuesta == JOptionPane.YES_OPTION) {
+
+                     modeloVentana2.removeRow(fila);
+
+                     tablaVentana2.clearSelection();
+                 }
+            }
+       });
+        
+  
         
 	}
 	public void añadirSocio(String nombre, String apellidos) {
