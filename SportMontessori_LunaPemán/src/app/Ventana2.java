@@ -272,9 +272,23 @@ public class Ventana2 extends JPanel{
             }
        });
         
-  
-        
 	}
+	public int getReservasYoga() {
+	    return reservasYoga;
+	}
+
+	public int getReservasSpinning() {
+	    return reservasSpinning;
+	}
+
+	public int getReservasPilates() {
+	    return reservasPilates;
+	}
+
+	public int getReservasCrossFit() {
+	    return reservasCrossFit;
+	}
+	
 	public void añadirSocio(String nombre, String apellidos) {
 		String socio= nombre + " "+ apellidos;
         cmbSocio.addItem(socio);
