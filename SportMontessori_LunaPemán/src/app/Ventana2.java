@@ -239,9 +239,7 @@ public class Ventana2 extends JPanel{
                          Ventana2.this,
                          "¿Quieres eliminar la reserva de " + socio + "?",
                          "Confirmar eliminación",
-                         JOptionPane.YES_NO_OPTION);
-
-                 
+                         JOptionPane.YES_NO_OPTION);       
                  
                  int plazasReservadas= Integer.parseInt(plazas);
                  
@@ -273,20 +271,21 @@ public class Ventana2 extends JPanel{
        });
         
 	}
-	public int getReservasYoga() {
-	    return reservasYoga;
+	//devuelven las plazas libres de cada actividad a la ventana4
+	public int getPlazasYoga() {
+	    return plazasYoga;
 	}
 
-	public int getReservasSpinning() {
-	    return reservasSpinning;
+	public int getPlazasSpinning() {
+	    return plazasSpinning;
 	}
 
-	public int getReservasPilates() {
-	    return reservasPilates;
+	public int getPlazasPilates() {
+	    return plazasPilates;
 	}
 
-	public int getReservasCrossFit() {
-	    return reservasCrossFit;
+	public int getPlazasCrossFit() {
+	    return plazasCrossFit;
 	}
 	
 	public void añadirSocio(String nombre, String apellidos) {

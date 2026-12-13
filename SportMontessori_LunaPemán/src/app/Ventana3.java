@@ -36,6 +36,11 @@ public class Ventana3 extends JPanel{
 		g2.drawString("Spinning", 20, 120);
 		g2.drawString("Pilates", 20, 170);
 		g2.drawString("CrossFit", 20, 220);
+		
+		g2.drawString("Total reservas Yoga: " + reservasYoga, 500, 70);
+		g2.drawString("Total reservas Spinning: " + reservasSpinning, 500, 120);
+		g2.drawString("Total reservas Pilates: " + reservasPilates, 500, 170);
+		g2.drawString("Total reservas CrossFit: " + reservasCrossFit, 500, 220);
 	}
 	 public void actualizarGraficos(int yoga, int spinning, int pilates, int crossfit) {
 		 reservasYoga=yoga;
