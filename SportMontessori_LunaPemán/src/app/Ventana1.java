@@ -41,7 +41,7 @@ public class Ventana1 extends JPanel{
         
         JPanel panel = new JPanel(new GridBagLayout());
         setLayout(new BorderLayout());
-        add(panel,BorderLayout.NORTH);
+        add(panel,BorderLayout.SOUTH);
         
         GridBagConstraints c = new GridBagConstraints();
         c.insets = new Insets(5, 5, 5, 5);
@@ -123,18 +123,20 @@ public class Ventana1 extends JPanel{
             @Override
             public boolean isCellEditable(int fila, int columna) {
 
-                // Como siempre devuelve falso es para que no se pueda editar directamente
-            	// sobre la tabla  y que las modificaciones se realizan con el formulario.
+                /*como siempre devuelve falso es para que no se pueda editar directamente
+            	sobre la tabla  y que las modificaciones se realizan con el formulario.*/
                 return false;
             }
         };
+        
         JTable tablaVentana1 = new JTable(modeloVentana1);
         JScrollPane scroll = new JScrollPane(tablaVentana1);
         add(scroll,BorderLayout.CENTER);
+        
         tablaVentana1.setRowHeight(25);
-        // Permitir seleccionar una sola fila.
-        tablaVentana1.setSelectionMode(
-                ListSelectionModel.SINGLE_SELECTION);
+        
+        //permitir seleccionar una sola fila.
+        tablaVentana1.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         
         
         // Fila 5: botón alta.
@@ -148,6 +150,8 @@ public class Ventana1 extends JPanel{
         btnAlta.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+            	
+            	//comprobar que los campos no esten vacios
             	if (!comprobarCampos()) {
                     return;
                 }
@@ -180,6 +184,9 @@ public class Ventana1 extends JPanel{
 			@Override
 			public void valueChanged(ListSelectionEvent arg0) {
 				int fila= tablaVentana1.getSelectedRow();
+				
+				/*si no hay ninguna fila seleccionada que avise que esta vacia 
+            	y que tiene que elegir una*/
 				if(fila ==-1) {
 					return;
 				}
@@ -196,6 +203,8 @@ public class Ventana1 extends JPanel{
             public void actionPerformed(ActionEvent e) {
             	int fila= tablaVentana1.getSelectedRow();
             	
+            	/*si no hay ninguna fila seleccionada que avise que esta vacia 
+            	y que tiene que elegir una*/
             	if(fila ==-1) {
             		mostrarAviso("Selecciona un socio");
             		return;
@@ -229,6 +238,8 @@ public class Ventana1 extends JPanel{
             public void actionPerformed(ActionEvent e) {
             	int fila = tablaVentana1.getSelectedRow();
 
+            	/*si no hay ninguna fila seleccionada que avise que esta vacia 
+            	y que tiene que elegir una*/
                 if (fila == -1) {
                     mostrarAviso("Selecciona el socio que quieres eliminar.");
                     return;
@@ -244,9 +255,9 @@ public class Ventana1 extends JPanel{
                         JOptionPane.YES_NO_OPTION);
 
                 if (respuesta == JOptionPane.YES_OPTION) {
-
+                	//elimina la fila
                     modeloVentana1.removeRow(fila);
-
+                    //vacia el formulario al eliminar esa fila
                     tablaVentana1.clearSelection();
 
                     txtNombre.setText("");
@@ -266,6 +277,7 @@ public class Ventana1 extends JPanel{
         
     }
     private boolean existe(String nombre, String apellidos,String telefono) {
+    	//recorre toda la tabla
     	 for (int i = 0; i < modeloVentana1.getRowCount(); i++) {
 
               String nombreTabla = modeloVentana1.getValueAt(i, 0).toString();
@@ -277,9 +289,7 @@ public class Ventana1 extends JPanel{
                   return true;
               }
 
-              if (nombre.equalsIgnoreCase(nombreTabla)
-                      && apellidos.equalsIgnoreCase(apellidosTabla)) {
-
+              if (nombre.equalsIgnoreCase(nombreTabla) && apellidos.equalsIgnoreCase(apellidosTabla)) {
                   mostrarAviso("Ya existe un socio con ese nombre y apellidos");
                   return true;
               }
@@ -296,29 +306,34 @@ public class Ventana1 extends JPanel{
          
         if (nombre.isEmpty()) {
             mostrarAviso("Escribe el nombre del socio.");
+            //sirve para que el cursor aparezca en la casilla para escribir directamente
             txtNombre.requestFocusInWindow();
             return false;
         }
         
         if (apellidos.isEmpty()) {
             mostrarAviso("Escribe el apellido del socio.");
+            //sirve para que el cursor aparezca en la casilla para escribir directamente
             txtApellidos.requestFocusInWindow();
             return false;
         }
         
         if (telefono.isEmpty()) {
             mostrarAviso("Escribe el telefono del socio.");
+            //sirve para que el cursor aparezca en la casilla para escribir directamente
             txtTelefono.requestFocusInWindow();
             return false;
         }
         
         if (edad.isEmpty()) {
             mostrarAviso("Escribe la edad del socio.");
+            //sirve para que el cursor aparezca en la casilla para escribir directamente
             txtEdad.requestFocusInWindow();
             return false;
         }
         if (cuotas.isEmpty()) {
             mostrarAviso("Escribe el tipo de cuota del socio.");
+            //sirve para que el cursor aparezca en la casilla para escribir directamente
             txtEdad.requestFocusInWindow();
             return false;
         }

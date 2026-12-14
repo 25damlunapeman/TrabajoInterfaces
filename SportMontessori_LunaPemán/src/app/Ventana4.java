@@ -17,7 +17,7 @@ import javax.swing.Timer;
 public class Ventana4 extends JPanel{
 	private JComboBox<String> cmbActividadVerPorcentaje;
 	private static Ventana2 panelActividades;
-	int porcentaje=0;
+	int porcentaje;
 	int porcentajeFinal;
 	private Timer timer;
 	
@@ -27,7 +27,7 @@ public class Ventana4 extends JPanel{
         setLayout(new BorderLayout());
         add(panel,BorderLayout.NORTH);
         
-        String[] actividades= {"Yoga", "Spinning","Pilates","CrossFit"};
+        String[] actividades= {"","Yoga", "Spinning","Pilates","CrossFit"};
         
         cmbActividadVerPorcentaje= new JComboBox<String>(actividades);
         
@@ -35,7 +35,7 @@ public class Ventana4 extends JPanel{
         timer = new Timer(20,new ActionListener(){
         	 @Override
         	    public void actionPerformed(ActionEvent e) {
-
+        		 	//va aumentando el porcentaje hasta que alcanza el final
         	        if (porcentaje < porcentajeFinal) {
         	            porcentaje++;
         	            repaint();
@@ -52,18 +52,27 @@ public class Ventana4 extends JPanel{
 				String actividad = cmbActividadVerPorcentaje.getSelectedItem().toString();
 				
 				if(actividad.equalsIgnoreCase("Yoga")) {
+					//el porcentaje final al que la barra tiene que llegar a pintarse
 					//hay que restar las plazas totales de cada actividad a las plazas libres que quedan
 					porcentajeFinal=(20-panelActividades.getPlazasYoga()) *100/20;
                 }
                 else if(actividad.equalsIgnoreCase("Spinning")) {
+                	//el porcentaje final al que la barra tiene que llegar a pintarse
+					//hay que restar las plazas totales de cada actividad a las plazas libres que quedan
                 	porcentajeFinal=(15-panelActividades.getPlazasSpinning()) *100/15;
                 }
                 else if(actividad.equalsIgnoreCase("Pilates")) {
+                	//el porcentaje final al que la barra tiene que llegar a pintarse
+					//hay que restar las plazas totales de cada actividad a las plazas libres que quedan
                 	porcentajeFinal=(25-panelActividades.getPlazasPilates()) *100/25;
                 }
                 else if(actividad.equalsIgnoreCase("CrossFit")) {
+                	//el porcentaje final al que la barra tiene que llegar a pintarse
+					//hay que restar las plazas totales de cada actividad a las plazas libres que quedan
                 	porcentajeFinal=(10-panelActividades.getPlazasCrossFit()) *100/10;
                 }
+				/*vaciar porcentaje para que se actualice cada vez que se clickea al boton
+				sino se seguiria sumando*/
 				porcentaje=0;
 				timer.start();
 			}

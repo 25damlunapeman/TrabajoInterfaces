@@ -25,6 +25,7 @@ public class Ventana2 extends JPanel{
 	private JComboBox<String> cmbActividad;
 	private JComboBox<String> cmbdia;
 	private JTextField txtPlazas;
+	private JComboBox<String> cmbOpciones;
 	
 	public JTable tablaVentana2;
     
@@ -126,6 +127,19 @@ public class Ventana2 extends JPanel{
         c.fill = GridBagConstraints.HORIZONTAL;
         panel.add(txtPlazas, c);
         
+        // Fila 4: etiqueta.
+        c.gridx = 0;
+        c.gridy = 4;
+        c.weightx = 0.0;
+        c.fill = GridBagConstraints.NONE;
+        panel.add(new JLabel("Opción:"), c);
+  
+        // Fila 4: casilla.
+        String[] opcion = {"A - Lineas y puntos", "B - barras horizontales"};
+        cmbOpciones = new JComboBox<String>(opcion);
+        c.gridx = 1;
+        panel.add(cmbOpciones,c);
+        
         // Tabla
         String[] col = {"Socio", "Actividades","Día","Plazas"};
         modeloVentana2 = new DefaultTableModel(col, 0) {
@@ -133,25 +147,27 @@ public class Ventana2 extends JPanel{
             @Override
             public boolean isCellEditable(int fila, int columna) {
 
-                // Como siempre devuelve falso es para que no se pueda editar directamente
-            	// sobre la tabla  y que las modificaciones se realizan con el formulario.
+                /*como siempre devuelve falso es para que no se pueda editar directamente
+            	sobre la tabla  y que las modificaciones se realizan con el formulario.*/
                 return false;
             }
         };
+        
         JTable tablaVentana2 = new JTable(modeloVentana2);
         JScrollPane scroll = new JScrollPane(tablaVentana2);
         add(scroll,BorderLayout.EAST);
+        
         tablaVentana2.setRowHeight(25);
-        // Permitir seleccionar una sola fila.
-        tablaVentana2.setSelectionMode(
-                ListSelectionModel.SINGLE_SELECTION);
+        
+        //permite seleccionar una sola fila.
+        tablaVentana2.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         
  
         
-        // Fila 4: botón reservar.
+        // Fila 5: botón reservar.
         JButton btnReservar = new JButton("Reservar");
         c.gridx = 0;
-        c.gridy = 4;
+        c.gridy = 5;
         c.gridwidth = 1;
         c.fill = GridBagConstraints.HORIZONTAL;
         panel.add(btnReservar, c);
@@ -163,6 +179,7 @@ public class Ventana2 extends JPanel{
                 String actividad=cmbActividad.getSelectedItem().toString();
                 String dia=cmbdia.getSelectedItem().toString();
                 String plazas=txtPlazas.getText().toString();
+                String opcion=cmbOpciones.getSelectedItem().toString();
                 
                 int plazasReservadas= Integer.parseInt(plazas);
                 
@@ -202,8 +219,10 @@ public class Ventana2 extends JPanel{
                 	plazasCrossFit -= plazasReservadas;
                 	reservasCrossFit++;
                 }
-                panelGraficos.actualizarGraficos(reservasYoga, reservasSpinning, reservasPilates, reservasCrossFit);
-
+                panelGraficos.actualizarGraficosOpcionB(reservasYoga, reservasSpinning, reservasPilates, reservasCrossFit);
+                panelGraficos.actualizarGraficosOpcionA(dia);
+                panelGraficos.opciones(opcion);
+                
                 JOptionPane.showMessageDialog(
                         Ventana2.this,
                         "Reserva realizada"
@@ -218,10 +237,10 @@ public class Ventana2 extends JPanel{
             }
         });
         
-        // Fila 4: botón eliminar.
+        // Fila 5: botón eliminar.
         JButton btnEliminar = new JButton("Eliminar");
         c.gridx = 1;
-        c.gridy = 4;
+        c.gridy = 5;
         c.gridwidth = 1;
         c.fill = GridBagConstraints.HORIZONTAL;
         panel.add(btnEliminar, c);
@@ -233,6 +252,7 @@ public class Ventana2 extends JPanel{
             	
             	 String socio = modeloVentana2.getValueAt(fila, 0).toString();;
                  String actividad = modeloVentana2.getValueAt(fila, 1).toString();
+                 String dia=modeloVentana2.getValueAt(fila, 2).toString();
                  String plazas = modeloVentana2.getValueAt(fila, 3).toString();
 
                  int respuesta = JOptionPane.showConfirmDialog(
@@ -259,12 +279,12 @@ public class Ventana2 extends JPanel{
                     plazasCrossFit += plazasReservadas;
                  	reservasCrossFit--;
                  }
-                 panelGraficos.actualizarGraficos(reservasYoga, reservasSpinning, reservasPilates, reservasCrossFit);
-                
+                 panelGraficos.actualizarGraficosOpcionB(reservasYoga, reservasSpinning, reservasPilates, reservasCrossFit);
+                 panelGraficos.actualizarGraficosOpcionA(dia);
                  if (respuesta == JOptionPane.YES_OPTION) {
-
+                	 //elimina la fila
                      modeloVentana2.removeRow(fila);
-
+                     //vacia el formulario al eliminar esa fila
                      tablaVentana2.clearSelection();
                  }
             }
