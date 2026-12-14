@@ -17,7 +17,7 @@ public class Ventana3 extends JPanel{
 	int reservasCrossFit=0;
 	private String opciones;
 	
-	//un arrayList para guardar los dias de la semana
+	//un array para guardar los dias de la semana
 	private int[] reservasPorDia = new int[7];
 	
 	 protected void paintComponent(Graphics g) {
@@ -27,6 +27,7 @@ public class Ventana3 extends JPanel{
 		
 		// Opcion A
 		if(opciones.equalsIgnoreCase("A - Lineas y puntos")) {
+			
 			g2.setColor(Color.RED);
 			
 			/*350 es la altura a la que se pinta la grafica, 
